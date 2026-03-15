@@ -183,6 +183,14 @@ endif()
 
 add_library(lief_spdlog INTERFACE)
 
+# 添加 SPDLOG_FMT_EXTERNAL 定义，让 spdlog 使用外部的 fmt 库
+target_compile_definitions(lief_spdlog INTERFACE SPDLOG_FMT_EXTERNAL)
+
+# 如果定义了 FMT_INCLUDE_DIR，添加到包含路径
+if(DEFINED FMT_INCLUDE_DIR)
+    target_include_directories(lief_spdlog SYSTEM INTERFACE "${FMT_INCLUDE_DIR}")
+endif()
+
 if(LIEF_EXTERNAL_SPDLOG)
   find_package(spdlog 1.17.0 REQUIRED)
   list(APPEND CMAKE_MODULE_PATH "${SPDLOG_DIR}/cmake")
